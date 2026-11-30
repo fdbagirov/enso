@@ -12,6 +12,10 @@ export function prepareImageRendering() {
         image.decoding = 'async';
         image.decode().catch(() => {});
       }
+      for (const video of target.querySelectorAll('video')) {
+        video.preload = 'auto';
+        video.load();
+      }
     }
   }, { rootMargin: '100% 0px' });
   scenes.forEach(scene => observer.observe(scene));

@@ -815,7 +815,7 @@
 .remaining .infra__text {left:120px;}
 .remaining .places {gap:40px;}
 .remaining .place__name {font-size:48px;line-height:52px;letter-spacing:-.48px;}
-.contact-script {left:calc(212 * var(--contact-unit));right:auto;bottom:calc(-33.34 * var(--contact-unit));width:calc(540.7 * var(--contact-unit));height:calc(337.339 * var(--contact-unit));}
+.contact-script {left:auto;right:0;bottom:calc(-33.34 * var(--contact-unit));width:calc(540.7 * var(--contact-unit));height:calc(337.339 * var(--contact-unit));}
 .contact-script span {position:absolute;text-align:center;font:400 calc(93.621 * var(--contact-unit))/calc(56.172 * var(--contact-unit)) Gogol;rotate:-18.23deg;width:calc(498.544 * var(--contact-unit));}
 .contact-script span:first-child {left:calc(13.51 * var(--contact-unit));top:calc(56 * var(--contact-unit));}
 .contact-script span:last-child {left:calc(37.41 * var(--contact-unit));top:calc(157 * var(--contact-unit));}

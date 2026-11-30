@@ -83,7 +83,7 @@ export function setupLocation() {
     let directAlbumNavigation = false;
     const zoom = document.createElement('div');
     zoom.className = 'location-zoom';
-    zoom.innerHTML = '<img src="/img/loc/cyclist-frame0.webp" alt=""><video src="/video/loc-1.mp4" poster="/img/loc/cyclist-frame0.webp" muted loop playsinline preload="auto"></video>';
+    zoom.innerHTML = '<img src="/img/loc/cyclist-frame0.webp" alt=""><video src="/video/loc-1.mp4" poster="/img/loc/cyclist-frame0.webp" muted loop playsinline preload="none"></video>';
     journey.append(zoom);
     const zoomShade = document.createElement('div');
     zoomShade.className = 'location-zoom-shade';

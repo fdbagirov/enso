@@ -20,7 +20,7 @@ export async function playPreloader(hero) {
   const prints = CARDS.filter(card => card.hero).slice(0, 10).map((card, index) => {
     const print = document.createElement('img');
     print.className = 'intro-loader__print';
-    print.src = card.layers[0].src;
+    print.src = `/img/preloader/${index}.webp`;
     print.loading = 'eager';
     print.decoding = 'async';
     print.alt = '';
@@ -52,22 +52,31 @@ export async function playPreloader(hero) {
   layout();
   window.addEventListener('resize', layout);
   try {
-    await Promise.all([
-      ...loader.querySelectorAll('img'), ...hero.querySelectorAll('.hero-layer img'),
-      ...document.querySelectorAll('.family-photo img, .fan-card img, .spread--1 img'),
-    ].map(image => image.decode().catch(() => {})));
-    await document.fonts.ready;
-    const progress = { value: 0 };
+    const images = [...loader.querySelectorAll('img')];
+    const progress = { loaded: 0 };
+    const renderCount = () => {
+      count.textContent = `${Math.round(Math.min(95, progress.loaded / images.length * 95))}%`;
+    };
+    const decoded = new Map(images.map(image => [image, image.decode().catch(() => {}).then(() => {
+      progress.loaded++;
+      renderCount();
+    })]));
+    const ready = Promise.all([
+      ...decoded.values(), document.fonts.load('400 20px "Golos Text"'),
+      document.fonts.load('400 68px OpiumNew'),
+    ]);
+    // Deal each already-decoded print while the full-size hero loads in parallel.
+    for (const print of prints) {
+      await decoded.get(print);
+      gsap.set(print, { opacity: 1 });
+      await gsap.fromTo(print, { scale: 1.06 }, {
+        scale: 1, force3D: true, duration: reduced ? 0 : .1, ease: 'power2.out',
+      });
+    }
+    await ready;
     const timeline = gsap.timeline();
-    prints.forEach((print, index) => {
-      timeline.set(print, { opacity: 1 }, index * .14)
-        .fromTo(print, { scale: 1.06 }, { scale: 1, force3D: true, duration: reduced ? 0 : .25 }, index * .14);
-    });
-    timeline.to(progress, { value: 95, duration: prints.length * .14, ease: 'none',
-      onUpdate: () => { count.textContent = `${Math.round(progress.value)}%`; },
-    }, 0)
-      .set(finalPrint, { opacity: 1 })
-      .to(progress, { value: 100, duration: .15, onUpdate: () => { count.textContent = `${Math.round(progress.value)}%`; } })
+    timeline.set(finalPrint, { opacity: 1 })
+      .call(() => { count.textContent = '100%'; })
       .to(count, { opacity: 0, duration: reduced ? 0 : .25 })
       .to(finalPrint, {
         scale: 1, y: () => (hero.offsetHeight - innerHeight) / 2, rotation: 0,
