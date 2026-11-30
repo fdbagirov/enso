@@ -20,7 +20,7 @@ export async function playPreloader(hero) {
   const prints = CARDS.filter(card => card.hero).slice(0, 10).map((card, index) => {
     const print = document.createElement('img');
     print.className = 'intro-loader__print';
-    print.src = index === 9 ? '/img/preloader/family-baking.webp' : `/img/preloader/${index}.webp`;
+    print.src = `/img/preloader/sharp-${index}.webp`;
     print.loading = 'eager';
     print.decoding = 'async';
     print.alt = '';
