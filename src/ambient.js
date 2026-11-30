@@ -28,7 +28,7 @@ export function addAmbient(targets, o = {}) {
   const rest = { y: 0, r: 0 };
   const q = { duration, ease };
   const item = {
-    els, amp, rot, dir, m, rest,
+    els, amp, rot, dir, m, rest, active: true, idleTweens: [],
     qx: gsap.quickTo(m, 'x', q),
     qy: gsap.quickTo(m, 'y', q),
     qr: gsap.quickTo(m, 'r', q),
@@ -36,10 +36,10 @@ export function addAmbient(targets, o = {}) {
   if (idle) {
     const { y = 5, r = 0.6, duration: d = 5, phase = 0 } = idle;
     // Разные периоды по y и повороту — движение не выглядит механическим
-    gsap.fromTo(rest, { y: -y }, { y, duration: d, ease: 'sine.inOut', repeat: -1, yoyo: true })
-      .seek(d * 2 * phase);
-    gsap.fromTo(rest, { r: -r }, { r, duration: d * 1.17, ease: 'sine.inOut', repeat: -1, yoyo: true })
-      .seek(d * 2.34 * ((phase + 0.35) % 1));
+    item.idleTweens.push(
+      gsap.fromTo(rest, { y: -y }, { y, duration: d, ease: 'sine.inOut', repeat: -1, yoyo: true }).seek(d * 2 * phase),
+      gsap.fromTo(rest, { r: -r }, { r, duration: d * 1.17, ease: 'sine.inOut', repeat: -1, yoyo: true }).seek(d * 2.34 * ((phase + 0.35) % 1)),
+    );
   }
   items.push(item);
 }
@@ -58,7 +58,9 @@ function aim(nx, ny) {
 }
 
 function render() {
+  if (document.hidden) return;
   for (const it of items) {
+    if (!it.active) continue;
     const t = `${(it.m.x).toFixed(2)}px ${(it.m.y + it.rest.y * unit()).toFixed(2)}px`;
     const r = `${(it.m.r + it.rest.r).toFixed(3)}deg`;
     for (const el of it.els) {
@@ -71,6 +73,23 @@ function render() {
 export function startAmbient(unitFn) {
   if (reduceMotion) return;
   if (unitFn) unit = unitFn;
+  const groups = new Map();
+  for (const item of items) {
+    const section = item.els[0].closest('.location-journey, section');
+    if (!section) continue;
+    if (!groups.has(section)) groups.set(section, []);
+    groups.get(section).push(item);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) for (const item of groups.get(entry.target)) {
+      item.active = entry.isIntersecting;
+      item.idleTweens.forEach(tween => tween.paused(!item.active || document.hidden));
+    }
+  }, { rootMargin: '100px' });
+  groups.forEach((_, section) => observer.observe(section));
+  document.addEventListener('visibilitychange', () => {
+    for (const item of items) item.idleTweens.forEach(tween => tween.paused(document.hidden || !item.active));
+  });
   gsap.ticker.add(render);
   if (!canHover) return;
   addEventListener('pointermove', (e) => {

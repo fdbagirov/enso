@@ -62,7 +62,6 @@
   inset: 0;
   margin: 0;
   opacity: 0;
-  transition: opacity .55s ease;
 }
 .advantages__visual.is-active { opacity: 1; z-index: 1; }
 .advantages__image { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
@@ -356,3 +355,55 @@
 .apartment__info > span { height: calc(44.548 * var(--card-unit)); align-items: center; }
 .apartment__info > span:first-child { margin-bottom: calc(-2 * var(--card-unit)); }
 .apartment__info strong { margin-top: calc(6 * var(--card-unit)); }
+
+@media (min-width:768px) {
+  .remaining .advantages__choice button {font-size:calc(48 * var(--accordion-unit));line-height:calc(52 * var(--accordion-unit));letter-spacing:calc(-.48 * var(--accordion-unit));}
+  .advantages__choice:first-child .advantages__oval {left:calc(-44.22 * var(--accordion-unit));top:calc(-16 * var(--accordion-unit));}
+  .advantages__choice:nth-child(2) .advantages__oval {width:calc(451.573 * var(--accordion-unit));height:calc(100.274 * var(--accordion-unit));left:calc(-33.94 * var(--accordion-unit));top:calc(-23.58 * var(--accordion-unit));transform:rotate(-6.57deg) scaleY(-1);}
+  .advantages__choice:nth-child(3) .advantages__oval {width:calc(536.534 * var(--accordion-unit));height:calc(97.991 * var(--accordion-unit));left:calc(-32.1 * var(--accordion-unit));top:calc(-22.78 * var(--accordion-unit));transform:rotate(-5.15deg) scaleY(-1);}
+}
+
+/* Active strokes and handwritten captions from Figma section 349:111. */
+@media (min-width:768px) {
+  .advantages__choice:nth-child(2) .advantages__oval {left:calc(-33.94 * var(--accordion-unit));top:calc(-23.58 * var(--accordion-unit));}
+  .advantages__choice:nth-child(3) .advantages__oval {left:calc(-32.1 * var(--accordion-unit));top:calc(-22.78 * var(--accordion-unit));}
+  .advantages__choice:nth-child(4) .advantages__oval {left:calc(-31.89 * var(--accordion-unit));top:calc(-14.83 * var(--accordion-unit));}
+  .advantages__choice:nth-child(5) .advantages__oval {left:calc(-32.14 * var(--accordion-unit));top:calc(-20.57 * var(--accordion-unit));}
+}
+.advantages__visual:nth-child(2) figcaption {
+  left:calc(562.32 * var(--detail-unit));top:calc(656.54 * var(--detail-unit));
+  width:calc(441.386 * var(--detail-unit));height:calc(238.975 * var(--detail-unit));
+  margin-left:calc(-220.693 * var(--detail-unit));
+}
+.advantages__visual:nth-child(2) figcaption > span {transform:rotate(-16.87deg);}
+.advantages__visual:nth-child(n+3) figcaption {
+  left:calc(531.6 * var(--detail-unit));top:calc(656 * var(--detail-unit));
+  width:calc(455.203 * var(--detail-unit));height:calc(227.523 * var(--detail-unit));
+  margin-left:calc(-227.6015 * var(--detail-unit));
+}
+.advantages__visual:nth-child(4) figcaption {left:calc(522.6 * var(--detail-unit));}
+.advantages__visual:nth-child(n+3) figcaption > span {transform:rotate(-16.87deg);}
+
+/* Include the exported SVG stroke bounds when centering each contour. */
+@media (min-width:768px) {
+  .advantages__choice:nth-child(2) .advantages__oval {left:calc(-34.94 * var(--accordion-unit));top:calc(-24.58 * var(--accordion-unit));}
+  .advantages__choice:nth-child(3) .advantages__oval {left:calc(-33.1 * var(--accordion-unit));top:calc(-23.78 * var(--accordion-unit));}
+  .advantages__choice:nth-child(4) .advantages__oval {left:calc(-32.89 * var(--accordion-unit));top:calc(-15.83 * var(--accordion-unit));}
+  .advantages__choice:nth-child(5) .advantages__oval {left:calc(-33.14 * var(--accordion-unit));top:calc(-21.57 * var(--accordion-unit));}
+}
+
+/* Current Figma contours, with the export's 1px stroke padding included. */
+@media (min-width:768px) {
+  .advantages__choice:nth-child(2) .advantages__oval {width:calc(422.732 * var(--accordion-unit));height:calc(90.464 * var(--accordion-unit));left:calc(-19.5295 * var(--accordion-unit));top:calc(-18.679 * var(--accordion-unit));}
+  .advantages__choice:nth-child(3) .advantages__oval {width:calc(500.975 * var(--accordion-unit));height:calc(95.316 * var(--accordion-unit));left:calc(-20.279 * var(--accordion-unit));top:calc(-20.913 * var(--accordion-unit));}
+  .advantages__choice:nth-child(4) .advantages__oval {width:calc(318.92 * var(--accordion-unit));height:calc(85.492 * var(--accordion-unit));left:calc(-20.892 * var(--accordion-unit));top:calc(-14.944 * var(--accordion-unit));}
+  .advantages__choice:nth-child(5) .advantages__oval {width:calc(428.815 * var(--accordion-unit));height:calc(94.597 * var(--accordion-unit));left:calc(-16.8155 * var(--accordion-unit));top:calc(-19.56 * var(--accordion-unit));}
+}
+
+@media (min-width:768px) {
+  .advantages__choice:first-child .advantages__oval {width:calc(367.648 * var(--accordion-unit));height:calc(137.489 * var(--accordion-unit));left:calc(-32.4465 * var(--accordion-unit));top:calc(-4.516 * var(--accordion-unit));transform:rotate(-6.57deg) scaleY(-1);}
+}
+
+/* Keep the contour behind the heading text. */
+.advantages__choice button {isolation:isolate;z-index:0;}
+.advantages__choice .advantages__oval {z-index:-1;}

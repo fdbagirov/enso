@@ -9,11 +9,13 @@ export function buildSectionNav(story, lenis, zoomEnd, storyLength) {
   root.innerHTML = `<button class="section-nav__toggle" aria-label="Показать содержание" aria-expanded="false" aria-controls="section-contents">
     ${names.map(name => `<span class="section-nav__dot" aria-label="${name}"><i></i></span>`).join('')}
     </button><div class="section-nav__contents" id="section-contents" inert>
-    <button class="section-nav__close" aria-label="Закрыть содержание"><span></span><span></span></button><img src="/img/nav-logo.svg" width="114" height="21" alt="ЭНСО">
+    <button class="section-nav__close" aria-label="Закрыть содержание"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="currentColor" stroke-width="1.5"/></svg></button><img src="/img/nav-logo.svg" width="114" height="21" alt="ЭНСО">
     ${names.map((name, i) => `<button class="section-nav__link" data-section="${i}"><span>${i + 1}</span>${name}</button>`).join('')}
     </div>`;
   document.body.append(root);
   const toggle = root.querySelector('.section-nav__toggle');
+  toggle.style.width = '48px';
+  toggle.style.height = '106px';
   const contents = root.querySelector('.section-nav__contents');
   const dots = [...root.querySelectorAll('.section-nav__dot')];
   const links = [...root.querySelectorAll('.section-nav__link')];
@@ -25,6 +27,12 @@ export function buildSectionNav(story, lenis, zoomEnd, storyLength) {
     return target.getBoundingClientRect().top + scrollY;
   };
   function measure() {
+    if (!story) {
+      boundaries = ['#top', '.location-journey', '#infra', '#genplan', '#advantages', '#apartments'].map(top);
+      boundaries.push(document.documentElement.scrollHeight - innerHeight);
+      update();
+      return;
+    }
     const trigger = story.scrollTrigger;
     boundaries = [trigger.start,
       trigger.start + (trigger.end - trigger.start) * zoomEnd / storyLength,
@@ -51,12 +59,14 @@ export function buildSectionNav(story, lenis, zoomEnd, storyLength) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let expanded = false;
   let hovering = false;
-  const motion = { width: 40, height: 105, velocityW: 0, velocityH: 0 };
-  let targetW = 40;
-  let targetH = 105;
+  const motion = { width: 48, height: 106, velocityW: 0, velocityH: 0 };
+  let targetW = 48;
+  let targetH = 106;
   function setState() {
-    targetW = expanded ? Math.min(440, innerWidth - 48) : hovering ? 64 : 40;
-    targetH = expanded ? 453 : 105;
+    root.style.width = Math.min(440, innerWidth - 48) + 'px';
+    root.style.height = '453px';
+    targetW = expanded ? Math.min(440, innerWidth - 48) : 48;
+    targetH = expanded ? 453 : 106;
     root.classList.toggle('is-open', expanded);
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.inert = expanded;
@@ -69,12 +79,15 @@ export function buildSectionNav(story, lenis, zoomEnd, storyLength) {
     }
   }
   function paint() {
-    root.style.width = motion.width + 'px';
-    root.style.height = motion.height + 'px';
+    const insetY = Math.max(0, (453 - motion.height) / 2);
+    const insetX = Math.max(0, Math.min(440, innerWidth - 48) - motion.width);
+    root.style.clipPath = `inset(${insetY}px 0 ${insetY}px ${insetX}px round 4px)`;
   }
   // Damped spring integration keeps position and velocity continuous on reversal.
   gsap.ticker.add((_, deltaMs) => {
     if (reduced) return;
+    if (Math.abs(targetW - motion.width) < .05 && Math.abs(targetH - motion.height) < .05 &&
+      Math.abs(motion.velocityW) < .05 && Math.abs(motion.velocityH) < .05) return;
     const dt = Math.min(deltaMs / 1000, 0.04);
     const steps = 4;
     for (let i = 0; i < steps; i++) {
@@ -98,10 +111,12 @@ export function buildSectionNav(story, lenis, zoomEnd, storyLength) {
   root.querySelector('.section-nav__close').addEventListener('click', close);
   root.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
   links.forEach((link, index) => link.addEventListener('click', () => {
-    lenis.scrollTo(boundaries[index]);
+    if (lenis) lenis.scrollTo(boundaries[index]);
+    else window.dispatchEvent(new CustomEvent('enso:scroll', { detail: { top: boundaries[index], duration: 1 } }));
     close();
   }));
   addEventListener('resize', setState);
+  setState();
   paint();
   ScrollTrigger.addEventListener('refresh', measure);
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update });

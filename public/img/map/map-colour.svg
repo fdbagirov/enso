@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="figma-map" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feColorMatrix type="matrix" values="0 0 .990476 0 -.038749  0 0 .857143 0 .162465  0 0 .542857 0 .486555  0 0 0 1 0"/>
+  </filter>
+</svg>

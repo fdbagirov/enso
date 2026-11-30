@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .card-par {
   position: absolute;
   inset: 0;
-  will-change: transform;
+  
 }
 .card {
   position: absolute;
@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   top: 0;
   border: 1px solid var(--card-border);
   opacity: 0;
-  will-change: transform, opacity;
+  
 }
 .card__img {
   position: absolute;
@@ -303,7 +303,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   border: 1px solid var(--ink);
   overflow: hidden;
   opacity: 0;
-  will-change: transform, opacity;
+  
 }
 .slide__img { position: absolute; max-width: none; }
 .slide__script {
@@ -593,7 +593,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   position: relative;
   box-shadow: 0 calc(8.2 * var(--u)) calc(4.1 * var(--u)) rgba(0, 0, 0, 0.05),
     0 calc(24.6 * var(--u)) calc(4.1 * var(--u)) rgba(0, 0, 0, 0.01);
-  transition: box-shadow .5s cubic-bezier(.22, 1, .36, 1);
+  
 }
 .sticker--blue { background: #dde5ef; color: #314968; }
 .sticker--sand { background: #f0e2d5; color: var(--ink); }
@@ -755,7 +755,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   width: 1858.542px;
   height: 1858.542px;
   transform: translateZ(97.014px) rotateX(63deg) rotateZ(-63deg);
-  will-change: transform;
+  
 }
 .infra__plane img { width: 100%; height: 100%; max-width: none; }
 .infra__fog { position: absolute; pointer-events: none; }
@@ -776,7 +776,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* Метки на карте: каждая — точка-якорь 0×0, содержимое растёт от неё */
 .infra__marks { position: absolute; inset: 0; }
-.mk { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.mk { position: absolute; left: 0; top: 0; width: 0; height: 0;  }
 .mk__building {
   position: absolute;
   left: -59.86px;
@@ -810,7 +810,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   transform-origin: 50% 100%;
   transition: transform .5s cubic-bezier(.22, 1, .36, 1);
 }
-.mk__pin { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: opacity .4s; }
+.mk__pin { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .mk__pin--on { opacity: 0; }
 .mk__name {
   position: absolute;
@@ -1334,7 +1334,7 @@ body:not(.scroll-ready) #advantages { visibility: hidden; }
 /* Невидимые точные силуэты принимают наведение по всей площади зданий. */
 .plan__building-hit { position: absolute; max-width: none; overflow: visible; opacity: 0; pointer-events: none; z-index: 3; }
 .plan.is-active .plan__building-hit :is(path, polygon, rect, circle, ellipse, use) { pointer-events: visiblePainted; cursor: pointer; }
-.plan__key { transition: background-color 180ms ease-out, opacity 180ms ease-out; }
+.plan__key {  }
 .plan__key.is-hovered { opacity: 0 !important; }
 .plan__key::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(255 255 255 / 22%); pointer-events: none; animation: plan-point-breathe 3.6s ease-in-out infinite; }
 .plan__key:nth-of-type(2n)::before { animation-delay: -.9s; }

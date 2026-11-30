@@ -64,7 +64,14 @@ export function buildInfra(root) {
   const plane = root.querySelector('.infra__plane');
   const marks = [...root.querySelectorAll('.mk')].map((el) => {
     const [fx, fy] = el.dataset.anchor.split(',').map(Number);
-    return { el, uv: unproject(fx, fy) };
+    // Keep map projection separate from GSAP's photo/marker entrance transforms.
+    // GSAP normalizes an element's individual translate into its transform;
+    // sharing that element would apply the projected position twice on selection.
+    const anchor = document.createElement('div');
+    anchor.className = 'infra__anchor';
+    el.before(anchor);
+    anchor.append(el);
+    return { el: anchor, uv: unproject(fx, fy) };
   });
   const places = [...root.querySelectorAll('.place')];
   const pins = [...root.querySelectorAll('.mk--pin')];
@@ -89,9 +96,8 @@ export function buildInfra(root) {
     map.style.opacity = state.op;
     for (const m of marks) {
       const [x, y] = project(m.uv[0], m.uv[1], rx, rz);
-      // left/top, а не transform: transform остаётся свободным для анимаций появления и выбора
-      m.el.style.left = `${x.toFixed(2)}px`;
-      m.el.style.top = `${y.toFixed(2)}px`;
+      // Independent translate composes with GSAP's entrance transform without layout.
+      m.el.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
     }
   }
   gsap.ticker.add(render);
@@ -117,6 +123,10 @@ export function buildInfra(root) {
 
   /* Выбор места: список и пины работают одинаково */
   let current = -1;
+  root.querySelectorAll('.place__oval path').forEach(path => {
+    path.dataset.len = path.getTotalLength();
+    gsap.set(path, {opacity:0, strokeDasharray:path.dataset.len, strokeDashoffset:path.dataset.len});
+  });
   const ovals = places.map((p) => [...p.querySelectorAll('.place__oval path')]);
   function select(i) {
     if (i === current) return;
@@ -127,16 +137,19 @@ export function buildInfra(root) {
       const on = k === i;
       p.classList.toggle('is-active', on);
       p.querySelector('.place__name').setAttribute('aria-expanded', on);
-      gsap.to(p.querySelector('.place__more'), { height: on ? 'auto' : 0, duration: reduceMotion ? 0 : 0.35, ease: 'power2.out', overwrite: true });
+      const detail = p.querySelector('.place__more');
+      gsap.set(detail, { height: on ? 'auto' : 0 });
+      gsap.to(detail, { opacity: on ? 1 : 0, y: on ? 0 : 6,
+        duration: reduceMotion ? 0 : .35, ease: 'power2.out', overwrite: true });
     });
     pins.forEach(pin => pin.classList.toggle('is-on', Number(pin.dataset.place) === i));
     if (prev >= 0) {
       gsap.to(ovals[prev], { opacity: 0, duration: 0.3, overwrite: true });
-      if (photos.has(prev)) gsap.to(photos.get(prev), { opacity: 0, scale: 0.96, y: 8, duration: 0.35, ease: 'power2.in', overwrite: true });
+      if (photos.has(prev)) gsap.to(photos.get(prev), { opacity: 0, scale: 0.96, y: 8, force3D: true, duration: 0.35, ease: 'power2.in', overwrite: true });
     }
     if (i >= 0) {
       gsap.fromTo(ovals[i], { opacity: 1, strokeDashoffset: (k, p) => p.dataset.len }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', overwrite: true });
-      if (photos.has(i)) gsap.fromTo(photos.get(i), { opacity: 0, scale: 0.94, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: reduceMotion ? 0 : 0.4, ease: 'power2.out', overwrite: true });
+      if (photos.has(i)) gsap.fromTo(photos.get(i), { opacity: 0, scale: 0.94, y: 14 }, { opacity: 1, scale: 1, y: 0, force3D: true, duration: reduceMotion ? 0 : 0.4, ease: 'power2.out', overwrite: true });
     }
   }
   const bind = (el, i) => {
@@ -156,9 +169,9 @@ export function buildInfra(root) {
       const place = event.target.closest('.place');
       if (pin) select(Number(pin.dataset.place));
       else if (place) select(places.indexOf(place));
-      else select(-1);
+
     });
-    root.addEventListener('pointerleave', () => select(-1));
+
   }
   root.addEventListener('focusout', event => {
     if (!root.contains(event.relatedTarget)) select(-1);

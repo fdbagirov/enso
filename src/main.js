@@ -15,6 +15,7 @@ import { buildInfra } from './infra.js';
 import { buildPlan } from './plan.js';
 
 gsap.registerPlugin(ScrollTrigger, Flip);
+ScrollTrigger.config({ ignoreMobileResize: true });
 installTypography();
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -292,7 +293,7 @@ function smoothPen(d) {
 async function inlineSvgs() {
   await Promise.all(
     $$('[data-inline-svg]').map(async (host) => {
-      host.innerHTML = await fetch(import.meta.env.BASE_URL + host.dataset.inlineSvg.replace(/^\//, '')).then((r) => r.text());
+      host.innerHTML = await fetch(host.dataset.inlineSvg).then((r) => r.text());
       host.querySelectorAll('path').forEach((p) => {
         const len = p.getTotalLength();
         p.dataset.len = len;
@@ -449,6 +450,7 @@ buildRequestForm(lenis);
 buildNavThemes(story, ZOOM_END);
 ScrollTrigger.refresh();
 lenis.resize();
+if (location.hash === '#request') lenis.scrollTo('#request', { immediate: true, force: true });
 if (!reduceMotion) {
   let previous = story.time();
   gsap.ticker.add((_, deltaMs) => {
@@ -726,6 +728,7 @@ function setupAfterAlbum() {
     start: 'top top',
     end: () => closeEnd() + innerHeight * 0.9,
     pin: true,
+    anticipatePin: 1,
     pinReparent: true,
     pinSpacing: true,
     onUpdate: self => infra.setActive(self.scroll() >= closeAt() && self.scroll() <= self.end + innerHeight),

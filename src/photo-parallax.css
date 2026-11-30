@@ -1,0 +1,23 @@
+.parallax-wrap {
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.parallax-wrap.parallax-wrap[data-parallax] > img {
+  scale:1.38;
+  transform-origin:50% 50%;
+  transition:none;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.parallax-wrap.parallax-wrap--cover > img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media(prefers-reduced-motion:reduce) {
+  .parallax-wrap.parallax-wrap[data-parallax] > img {scale:1;}
+}

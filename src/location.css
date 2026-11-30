@@ -1,0 +1,259 @@
+.spread {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+}
+.spread--1 { z-index: 3; }
+.spread--2 { z-index: 2; }
+.spread--3 { z-index: 1; }
+.spread__bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+/* Запас 4%, чтобы при параллаксе от мыши не показывались края */
+.spread__bg-in { position: absolute; inset: 0; transform: scale(1.04); }
+.spread__video,
+.spread__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.is-mirror { transform: scaleX(-1); }
+.spread__veil { position: absolute; inset: 0; background: rgba(0, 0, 0, var(--dim)); }
+.spread__content { position: absolute; inset: 0; }
+
+/* Позиция по макету 1440×900 относительно центра разворота (корешка) */
+.pos {
+  position: absolute;
+  left: calc(50% + (var(--x) - 720) * var(--u));
+  top: calc(50% + (var(--y) - 450) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  margin: 0;
+}
+.sp-title {
+  margin: 0;
+  font: 400 calc(60 * var(--u)) / calc(56 * var(--u)) var(--serif);
+  letter-spacing: calc(-0.6 * var(--u));
+}
+.sp-line { display: block; }
+/* --x буквицы — её центр, как в макете; ширина фиксированная, чтобы не трогать transform */
+.sp-cap {
+  display: block;
+  width: calc(100 * var(--u));
+  margin-left: calc(-50 * var(--u));
+  text-align: center;
+  font: 400 calc(125.599 * var(--u)) / calc(87.981 * var(--u)) var(--script);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.sp-lead { font: 400 calc(20 * var(--u)) / calc(28 * var(--u)) var(--sans);font-style:normal; }
+.location-stage .sp-lead,
+.location-stage .sp-lead > .location-reveal {
+  font-family:var(--sans);
+  font-size:calc(20 * var(--u));
+  font-weight:400;
+  font-style:normal;
+  font-synthesis:none;
+  line-height:calc(28 * var(--u));
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.sp-list li {
+  position: relative;
+  padding-left: calc(28 * var(--u));
+  font: 400 calc(16 * var(--u)) / calc(32 * var(--u)) var(--sans);
+}
+.sp-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(15 * var(--u));
+  width: calc(17 * var(--u));
+  height: calc(4 * var(--u));
+  background: url('/img/loc/acebf.svg') center / 100% 100% no-repeat;
+}
+.sp-count {
+  position: absolute;
+  left: calc(24 * var(--u));
+  bottom: calc(24 * var(--u));
+  display: flex;
+  flex-direction: column;
+  font: 400 calc(56 * var(--u)) / calc(52 * var(--u)) var(--serif);
+  letter-spacing: calc(-0.56 * var(--u));
+}
+.sp-count span:last-child { opacity: 0.4; }
+
+.collage-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.collage-item-inner { flex: none; transform: rotate(var(--rot, 0deg)); }
+.collage-item-inner.photo { width: 100%; height: 100%; }
+.photo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.05), 0 3px 0.5px rgba(0, 0, 0, 0.01);
+}
+.photo--tint { background: rgba(0, 0, 0, 0.04); }
+.photo--white { background: #fff; }
+.photo__crop { position: absolute; inset: 0; overflow: hidden; }
+.photo__crop img { position: absolute; max-width: none; }
+.photo__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.photo__cover--bottom { object-position: 50% 100%; }
+
+.sticker {
+  position: relative;
+  box-shadow: 0 calc(8.2 * var(--u)) calc(4.1 * var(--u)) rgba(0, 0, 0, 0.05),
+    0 calc(24.6 * var(--u)) calc(4.1 * var(--u)) rgba(0, 0, 0, 0.01);
+  
+}
+.sticker--blue { background: #dde5ef; color: #314968; }
+.sticker--sand { background: #f0e2d5; color: var(--ink); }
+.sticker__hw {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%) rotate(var(--r));
+  font: 400 calc(var(--fs) * var(--u)) / calc(var(--lh) * var(--u)) var(--script);
+  letter-spacing: calc(var(--ls) * var(--u));
+  white-space: nowrap;
+}
+.sticker__note {
+  position: absolute;
+  right: calc(var(--right) * var(--u));
+  bottom: calc(var(--bottom) * var(--u));
+  width: calc(var(--w) * var(--u));
+  font: 400 calc(16 * var(--u)) / calc(20 * var(--u)) var(--sans);
+  letter-spacing: calc(-0.32 * var(--u));
+  text-align: right;
+}
+.sticker__dot { position: absolute; max-width: none; }
+/* Стикер чуть приподнимается под курсором */
+.book [data-role='sticker'] .sticker { pointer-events: auto; }
+.sticker.is-lifted {
+  box-shadow: 0 calc(14 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.14),
+    0 calc(30 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, 0.06);
+}
+
+
+.location-journey { position:relative; }
+.location-stage { --u:min(calc(100vw / 1440),calc(100svh / 900));--script:Gogol,cursive;--ink:#422f2c;position:absolute;bottom:0;left:0;width:100%;height:100svh;overflow:hidden;background:#283b2b;visibility:hidden;z-index:20; }
+.location-stage .spread { visibility:hidden; }
+.location-stage .spread--1 { visibility:visible; }
+.location-stage .spread__video { opacity:0; }
+.location-stage .sp-title { font-size:calc(60 * var(--u));line-height:calc(56 * var(--u)); }
+.location-stage .sp-list { list-style:none;padding:0; }
+
+.location-count {position:absolute;bottom:24px;left:24px;z-index:100;display:grid;color:white;font:400 56px/.94 var(--serif);}
+.location-count span:last-child {opacity:.4;}
+.location-tabs {position:absolute;left:calc(50% - 632 * var(--u));top:calc(50% - 335 * var(--u));z-index:100;display:grid;gap:6px;padding-left:14px;color:white;}
+.location-tabs button {border:0;background:none;color:inherit;font:400 12px/20px var(--sans);text-align:left;padding:3px 0;cursor:pointer;opacity:.4;}
+.location-tabs button[aria-selected=true] {opacity:1;}
+.location-marker {position:absolute;left:0;top:0;width:2px;height:26px;background:currentColor;}
+.location-reveal-mask {overflow:hidden;}
+.location-reveal-mask.pos:not(.collage-item) {height:auto;}
+.location-reveal-mask > * {display:block;}
+.location-zoom {position:absolute;bottom:0;left:0;width:100vw;height:100vh;z-index:120;overflow:hidden;pointer-events:none;transform-origin:center;}
+.location-zoom img,.location-zoom video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+@media(width < 768px){
+.location-stage .sp-lead {font:400 calc(20 * var(--u))/calc(28 * var(--u)) var(--sans);font-style:normal;}
+.location-stage .sp-list {display:none;}
+.location-tabs {left:20px;top:24px;right:20px;}
+.location-tabs button {font-size:11px;}
+.location-count {font-size:36px;bottom:16px;left:16px;}
+}
+
+.location-stage .location-reveal-mask.collage-item > .location-reveal { position:relative;display:flex;align-items:center;justify-content:center; }
+.location-stage .location-reveal-mask.sp-cap > .location-reveal { white-space:nowrap; }
+
+.location-stage .spread__bg-in { transform:none; }
+
+.location-stage .sp-cap.location-reveal-mask { overflow:visible; }
+.location-stage .sp-list .location-reveal { padding:0;list-style:none;margin:0; }
+
+.location-stage .location-reveal-mask.sp-cap > .location-reveal { line-height:1; }
+
+.location-stage .location-reveal { margin:0; }
+.location-stage .location-reveal-mask.collage-item.photo { border:0; }
+.location-stage .sp-cap.location-reveal-mask { height:calc(100 * var(--u)); }
+.location-stage .location-reveal-mask.collage-item .photo__cover { object-fit:cover; }
+.location-tabs { top:calc(50% - 390 * var(--u)); }
+
+/* The reference uses the compact vertical indicator at the right edge. */
+.location-stage { opacity:0;pointer-events:none; }
+.location-stage .spread { background:#283b2b; }
+.location-stage.is-zoom-overlap,
+.location-stage.is-zoom-overlap .spread { background:transparent; }
+.location-stage.is-zoom-overlap .spread__bg { opacity:0; }
+.location-tabs {left:auto;right:24px;top:50%;transform:translateY(-50%);width:40px;height:92px;padding:20px 0;gap:0;align-content:center;background:#ffffff18;border-radius:3px;}
+.location-tabs button {display:grid;place-items:center;width:40px;height:16px;padding:0;line-height:1;}
+.location-tabs button span {display:block;width:4px;height:4px;border-radius:50%;background:currentColor;}
+.location-marker {left:18px;top:0;width:4px;height:16px;border-radius:2px;pointer-events:none;}
+.location-stage .location-reveal-mask.sp-cap { overflow:hidden; }
+.location-stage .sp-title { font-weight:400; }
+@media(width < 768px) { .location-tabs {left:auto;right:12px;top:50%;} }
+
+.location-stage .sp-line.location-reveal-mask { white-space:normal; }
+.location-stage .sp-line.location-reveal-mask:not([style*="--w:"]) { width:max-content; }
+.location-stage .sp-cap.location-reveal-mask { overflow:visible; }
+.location-stage .location-reveal-mask.sp-cap > .location-reveal { line-height:inherit; }
+
+.location-stage .location-reveal-mask.collage-item { overflow:visible; }
+.location-stage .sticker.is-lifted { box-shadow:0 calc(14 * var(--u)) calc(18 * var(--u)) #00000024,0 calc(30 * var(--u)) calc(30 * var(--u)) #0000000f; }
+
+.location-zoom img { object-fit:cover;object-position:center; }
+
+.location-intro-text,.location-intro-collage { position:absolute;inset:0;pointer-events:none; }
+.location-intro-collage .sticker { pointer-events:auto; }
+
+.location-zoom { z-index:3; }
+
+.location-zoom-shade { position:absolute;inset:0;background:#000;pointer-events:none;opacity:0; }
+
+.location-stage .spread__bg-in { transform-origin:50% 50%; }
+
+.location-stage .sp-title {font:400 calc(68 * var(--u))/calc(64 * var(--u)) var(--serif);font-style:normal;letter-spacing:calc(-.68 * var(--u));}
+.location-stage .sp-cap {font-size:calc(130 * var(--u));line-height:calc(87.981 * var(--u));}
+.location-stage .spread--2 .sp-line.location-reveal-mask {width:max-content;}
+
+/* Keep the authored image-fill geometry. The small photos have proportional
+   oversized crops in the markup; replacing those with cover loses the framing.
+   These three Figma fills use their design-slot ratio rather than the exported
+   bitmap ratio (notably the district bitmap is 1024 × 641 for a 513 × 573 slot). */
+.location-stage .photo__crop img {object-fit:fill;}
+.location-stage .location-reveal-mask.collage-item [data-amb="s1-main"] .photo__cover,
+.location-stage .location-reveal-mask.collage-item .photo--face .photo__cover,
+.location-stage .location-reveal-mask.collage-item .photo--district .photo__cover {object-fit:fill;object-position:bottom;}
+
+/* Keep album tabs clear of the fixed contents control. */
+.location-tabs {right:80px;}
+@media(width < 768px) {.location-tabs {right:64px;}}
+
+/* The fixed page indicator is the single visible navigation control. */
+.location-tabs {display:none;}

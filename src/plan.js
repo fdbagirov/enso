@@ -61,7 +61,16 @@ export function buildPlan(root) {
     scene.append(hit);
   });
 
-  const fit = () => frame.style.setProperty('--s', Math.max(innerWidth / 1440, innerHeight / 900));
+  const fit = () => {
+    const scale = root.dataset.frameFit === 'adaptive'
+      // Fit buildings vertically on wide screens. The extended surroundings
+      // provide horizontal bleed without enlarging and cropping the towers.
+      ? Math.max(root.clientWidth / 2000, Math.min(root.clientWidth / 1440, root.clientHeight / 900))
+      : root.dataset.frameFit === 'width'
+      ? root.clientWidth / 1440
+      : Math.max(innerWidth / 1440, innerHeight / 900);
+    frame.style.setProperty('--s', scale);
+  };
   fit();
   addEventListener('resize', () => {
     fit();
@@ -77,14 +86,18 @@ export function buildPlan(root) {
 
   function place(id) {
     const card = cards[ids.indexOf(id)];
-    const anchor = buildings.find(building => building.dataset.building === id) || keys.find(key => key.dataset.building === id);
+    const besideBuilding = id === 'd' || id === 'e';
+    const anchor = besideBuilding
+      ? highlights[id === 'd' ? 0 : 1]
+      : buildings.find(building => building.dataset.building === id) || keys.find(key => key.dataset.building === id);
     const r = anchor.getBoundingClientRect();
     const bounds = root.getBoundingClientRect();
     const w = card.offsetWidth;
     const h = card.offsetHeight;
     // Справа от корпуса, если помещается, иначе слева; по высоте — по центру экрана, как в макете
-    let x = r.right - bounds.left - OVERLAP;
-    if (x + w > innerWidth - EDGE) x = r.left - bounds.left + OVERLAP - w;
+    const gap = besideBuilding ? 16 : -OVERLAP;
+    let x = r.right - bounds.left + gap;
+    if (x + w > innerWidth - EDGE) x = r.left - bounds.left - gap - w;
     x = gsap.utils.clamp(EDGE, Math.max(EDGE, innerWidth - EDGE - w), x);
     const y = gsap.utils.clamp(80, Math.max(80, innerHeight - 104 - h), innerHeight / 2 - h / 2);
     card.style.left = `${x}px`;
@@ -156,7 +169,7 @@ export function buildPlan(root) {
   /* Появление содержимого: само, по времени, когда сцена встала на место */
   const intro = gsap.timeline({ paused: true });
   intro
-    .fromTo(keys, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.08, ease: 'back.out(2.2)' }, 0)
+    .fromTo(keys, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, force3D: true, duration: 0.5, stagger: 0.08, ease: 'back.out(2.2)' }, 0)
     .fromTo(root.querySelectorAll('.plan__bar > *'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, ease: 'power3.out' }, 0.15);
   if (reduceMotion) intro.timeScale(4);
 

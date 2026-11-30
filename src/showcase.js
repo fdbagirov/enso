@@ -1,5 +1,4 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap, ScrollTrigger } from './motion.js';
 
 const advantages = document.querySelector('.advantages');
 const choices = [...advantages.querySelectorAll('button[aria-controls]')];
@@ -42,16 +41,17 @@ function select(index) {
     const detail = document.getElementById(button.getAttribute('aria-controls'));
     button.setAttribute('aria-expanded', String(active));
     detail.hidden = false;
-    gsap.to(detail, { height: active ? 'auto' : 0, opacity: active ? 1 : 0,
+    gsap.set(detail, { height: active ? 'auto' : 0 });
+    gsap.to(detail, { opacity: active ? 1 : 0, y: active ? 0 : 6,
       duration: reduce ? 0 : 0.35, ease: 'power2.out', overwrite: true });
     visuals[position].classList.toggle('is-active', position === (index < 0 ? 0 : index));
+    gsap.to(visuals[position], { opacity: position === (index < 0 ? 0 : index) ? 1 : 0,
+      duration: reduce ? 0 : .55, overwrite: true });
     visuals[position].inert = position !== (index < 0 ? 0 : index);
     visuals[position].setAttribute('aria-hidden', String(position !== (index < 0 ? 0 : index)));
   });
   if (index < 0) return;
   const visual = visuals[index];
-  gsap.fromTo(visual.querySelector('.advantages__image'), { scale: reduce ? 1 : 1.04 },
-    { scale: 1, duration: 0.9, ease: 'power2.out', overwrite: true });
   gsap.fromTo(visual.querySelector('figcaption'), { opacity: 0, y: reduce ? 0 : 14 },
     { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', overwrite: true });
 }
@@ -72,9 +72,9 @@ if (hover) {
     if (event.pointerType !== 'mouse') return;
     const row = event.target.closest('.advantages__choice');
     const button = row?.querySelector('button[aria-controls]');
-    select(button ? choices.indexOf(button) : -1);
+    if (button) select(choices.indexOf(button));
   });
-  advantages.addEventListener('pointerleave', () => select(-1));
+
 }
 advantages.addEventListener('focusout', event => {
   if (!advantages.contains(event.relatedTarget)) select(-1);
