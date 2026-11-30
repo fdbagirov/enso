@@ -70,7 +70,7 @@ export async function playPreloader(hero) {
       await decoded.get(print);
       gsap.set(print, { opacity: 1 });
       await gsap.fromTo(print, { scale: 1.06 }, {
-        scale: 1, force3D: true, duration: reduced ? 0 : .1, ease: 'power2.out',
+        scale: 1, force3D: true, duration: reduced ? 0 : 3 / prints.length, ease: 'power2.out',
       });
     }
     await ready;
