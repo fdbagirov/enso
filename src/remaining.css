@@ -831,8 +831,15 @@
 .section-nav__close svg {display:block;flex:none;transform:none;rotate:none;}
 
 @media (min-width:768px) {
-  .remaining .advantages__body {left:calc(50% - 600 * var(--accordion-unit));}
-  .remaining .advantages__choice button {font-size:calc(48 * var(--accordion-unit));line-height:calc(52 * var(--accordion-unit));font-weight:400;letter-spacing:calc(-.48 * var(--accordion-unit));}
+  .remaining .advantages__body {left:calc(50% - 632 * var(--accordion-unit));}
+  .remaining .advantages__choice button {font-size:calc(52 * var(--accordion-unit));line-height:calc(56 * var(--accordion-unit));font-weight:400;letter-spacing:calc(-.52 * var(--accordion-unit));}
+  .remaining .advantages__choice .advantages__detail > p {
+    width:calc(423 * var(--accordion-unit));max-width:none;
+    margin:0;padding-top:calc(40 * var(--accordion-unit));
+    font:400 calc(16 * var(--accordion-unit))/calc(24 * var(--accordion-unit)) var(--sans);
+    color:#342523;-webkit-font-smoothing:antialiased;
+  }
+  .remaining .advantages__body > .tag {font-weight:500;}
 }
 .section-nav[data-theme=cream] {background:rgba(167,124,81,.1);}
 .section-nav__toggle {background:transparent;}
