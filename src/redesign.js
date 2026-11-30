@@ -8,8 +8,10 @@ import { heroPen } from './hero-pen.js';
 import { playPreloader } from './preloader.js';
 import { prepareImageRendering } from './image-rendering.js';
 import { setupPhotoParallax } from './photo-parallax.js';
+import { installTypography } from './typography.js';
 import { entranceEase, gsap, inkTimeline, ScrollTrigger, setupMotion, setupScrollInk } from './motion.js';
 
+installTypography();
 if (matchMedia('(max-width:1199px), (pointer:coarse) and (max-width:1366px)').matches) {
   document.documentElement.classList.remove('is-loading');
   document.querySelector('main').inert = true;

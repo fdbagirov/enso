@@ -322,6 +322,7 @@
 }
 .advantages__visual figcaption > span {
   display: block; flex: none; width: calc(424.541 * var(--detail-unit));
+  position:relative;left:calc(20 * var(--detail-unit));
   font: 400 calc(86.153 * var(--detail-unit))/calc(60.366 * var(--detail-unit)) var(--script);
   transform: rotate(-15deg);
 }

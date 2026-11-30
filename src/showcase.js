@@ -41,9 +41,8 @@ function select(index) {
     const detail = document.getElementById(button.getAttribute('aria-controls'));
     button.setAttribute('aria-expanded', String(active));
     detail.hidden = false;
-    gsap.set(detail, { height: active ? 'auto' : 0 });
-    gsap.to(detail, { opacity: active ? 1 : 0, y: active ? 0 : 6,
-      duration: reduce ? 0 : 0.35, ease: 'power2.out', overwrite: true });
+    gsap.to(detail, { height: active ? 'auto' : 0, opacity: active ? 1 : 0, y: 0,
+      duration: reduce ? 0 : .45, ease: 'power2.inOut', overwrite: true });
     visuals[position].classList.toggle('is-active', position === (index < 0 ? 0 : index));
     gsap.to(visuals[position], { opacity: position === (index < 0 ? 0 : index) ? 1 : 0,
       duration: reduce ? 0 : .55, overwrite: true });

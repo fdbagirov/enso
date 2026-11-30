@@ -66,11 +66,13 @@ export async function playPreloader(hero) {
       document.fonts.load('400 68px OpiumNew'),
     ]);
     // Deal each already-decoded print while the full-size hero loads in parallel.
-    for (const print of prints) {
+    const dealWeights = prints.map((_, index) => 1.4 - .8 * index / Math.max(1, prints.length - 1));
+    const totalWeight = dealWeights.reduce((sum, weight) => sum + weight, 0);
+    for (const [index, print] of prints.entries()) {
       await decoded.get(print);
       gsap.set(print, { opacity: 1 });
       await gsap.fromTo(print, { scale: 1.06 }, {
-        scale: 1, force3D: true, duration: reduced ? 0 : 2.5 / prints.length, ease: 'power2.out',
+        scale: 1, force3D: true, duration: reduced ? 0 : 2.5 * dealWeights[index] / totalWeight, ease: 'power2.out',
       });
     }
     await ready;

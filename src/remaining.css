@@ -703,6 +703,8 @@
 .family-intro {grid-template-columns:calc(788 * var(--unit)) calc(391 * var(--unit));gap:calc(85 * var(--unit));}
 .remaining .apartment {padding:calc(15.5 * var(--unit)) calc(19.5 * var(--unit)) calc(36 * var(--unit));}
 .remaining .apartments__all button,.remaining .apartments__controls,.remaining .apartments__controls button {border-radius:4px;}
+.remaining .apartments__controls {overflow:hidden;background:#f0e2d5;}
+.remaining .apartments__controls span {visibility:visible;line-height:1;}
 .contact-consent input {appearance:none;flex:none;border:1px solid #422f2c;border-radius:4px;background:transparent;position:relative;}
 .contact-consent input:checked {background:#422f2c;}
 .contact-consent input:checked::after {content:'';position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);}

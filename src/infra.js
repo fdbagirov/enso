@@ -138,9 +138,8 @@ export function buildInfra(root) {
       p.classList.toggle('is-active', on);
       p.querySelector('.place__name').setAttribute('aria-expanded', on);
       const detail = p.querySelector('.place__more');
-      gsap.set(detail, { height: on ? 'auto' : 0 });
-      gsap.to(detail, { opacity: on ? 1 : 0, y: on ? 0 : 6,
-        duration: reduceMotion ? 0 : .35, ease: 'power2.out', overwrite: true });
+      gsap.to(detail, { height: on ? 'auto' : 0, opacity: on ? 1 : 0, y: 0,
+        duration: reduceMotion ? 0 : .45, ease: 'power2.inOut', overwrite: true });
     });
     pins.forEach(pin => pin.classList.toggle('is-on', Number(pin.dataset.place) === i));
     if (prev >= 0) {
