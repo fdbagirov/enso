@@ -4,7 +4,7 @@ import './photo-parallax.css';
 export function setupPhotoParallax() {
   const selectors = [
     '.family-photo > img', '.happy__photo > img', '.contact-photo > img',
-    '.fan-card:not(.fan-card--center) > img', '.advantages__visual > .advantages__image',
+    '.advantages__visual > .advantages__image',
   ];
   for (const image of document.querySelectorAll(selectors.join(','))) {
     const wrap = document.createElement('div');

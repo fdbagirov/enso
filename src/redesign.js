@@ -121,47 +121,7 @@ function setupParallax(amplitude) {
     .to(rightTrees, { xPercent: 9 * amplitude, scaleY: 1 + foregroundTravel / cutoutHeightPercent }, 0)
     .to(heroContent, { yPercent: -42 * amplitude, opacity: 0 }, 0);
 
-  const fanDepth = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: {
-      trigger: '.routes', start: 'top 75%', end: 'bottom bottom',
-      scrub: 1, invalidateOnRefresh: true,
-    },
-  });
-  const depthOffsets = [45, 25, 12, 25, 45];
-  document.querySelectorAll('.fan-depth').forEach((layer, index) => {
-    fanDepth.fromTo(layer, { y: 0 }, { y: -depthOffsets[index] * amplitude }, 0);
-  });
-
-
-
-  const pointerMedia = gsap.matchMedia();
-  pointerMedia.add('(hover: hover) and (pointer: fine)', () => {
-    const root = document.querySelector('.routes');
-    const followers = [...root.querySelectorAll('.fan-pointer')].map((element, index) => ({
-      x: gsap.quickTo(element, 'x', { duration: .8, ease: 'power3.out' }),
-      y: gsap.quickTo(element, 'y', { duration: .8, ease: 'power3.out' }),
-      distance: [18, 12, 7, 12, 18][index] * amplitude,
-    }));
-    const move = event => {
-      const box = root.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width * 2 - 1;
-      const y = (event.clientY - box.top) / box.height * 2 - 1;
-      followers.forEach(follower => {
-        follower.x(x * follower.distance);
-        follower.y(y * follower.distance);
-      });
-    };
-    const reset = () => followers.forEach(follower => { follower.x(0); follower.y(0); });
-    root.addEventListener('pointermove', move);
-    root.addEventListener('pointerleave', reset);
-    return () => {
-      root.removeEventListener('pointermove', move);
-      root.removeEventListener('pointerleave', reset);
-    };
-  });
   return () => {
-    pointerMedia.revert();
     document.removeEventListener('visibilitychange', syncDrift);
   };
 }

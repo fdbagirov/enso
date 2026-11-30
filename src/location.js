@@ -185,8 +185,8 @@ export function setupLocation() {
           opacity: 1, duration: reduced ? 0 : 1.35, ease: 'sine.out',
         }, reduced ? 0 : .35)
         .fromTo(introGroups[2], { opacity: 0 }, {
-          opacity: 1, duration: reduced ? 0 : 1.8, ease: 'sine.out',
-        }, reduced ? 0 : .65);
+          opacity: 1, duration: reduced ? 0 : .7, ease: 'sine.out',
+        }, reduced ? 0 : .15);
     };
     const surroundingCards = [...journey.querySelectorAll('.fan-slot')]
       .filter(slot => !slot.contains(card));
