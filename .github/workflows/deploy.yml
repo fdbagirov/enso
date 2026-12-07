@@ -39,8 +39,7 @@ jobs:
           import fs from 'node:fs';
           const config = fs.readFileSync('vite.config.js', 'utf8');
           fs.writeFileSync('vite.config.js', config.replaceAll('/enso/', '/enso/archive/'));
-          const html = fs.readFileSync('index.html', 'utf8');
-          fs.writeFileSync('index.html', html.replaceAll('data-inline-svg="/img/', 'data-inline-svg="/enso/archive/img/'));
+          // Inline SVG paths stay relative: main.js already prefixes BASE_URL.
           NODE
           npm ci
           npm run build
