@@ -27,6 +27,27 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
+      - name: Check out archived version
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3128727dd240208caf760d0753598bfdabcf493b
+          path: archived-site
+      - name: Build archived version at /enso/archive/
+        working-directory: archived-site
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const config = fs.readFileSync('vite.config.js', 'utf8');
+          fs.writeFileSync('vite.config.js', config.replaceAll('/enso/', '/enso/archive/'));
+          const html = fs.readFileSync('index.html', 'utf8');
+          fs.writeFileSync('index.html', html.replaceAll('data-inline-svg="/img/', 'data-inline-svg="/enso/archive/img/'));
+          NODE
+          npm ci
+          npm run build
+        env:
+          GITHUB_PAGES: 'true'
+      - name: Include archive in published site
+        run: cp -a archived-site/dist dist/archive
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
